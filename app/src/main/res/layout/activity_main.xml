@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/calc_bg"
+    android:padding="8dp">
+
+    <!-- Top tab bar: RAD/DEG, INV, HYP -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:id="@+id/tabRad"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="RAD"
+            android:textColor="@color/accent_blue"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tabInv"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="INV"
+            android:textColor="@color/text_dim"
+            android:gravity="center"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tabHyp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="HYP"
+            android:textColor="@color/text_dim"
+            android:gravity="center"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="⋮"
+            android:textColor="@color/text_dim"
+            android:gravity="center"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- Display: running expression on top, live input / result below -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:orientation="vertical"
+        android:background="@drawable/bg_display"
+        android:gravity="bottom|end"
+        android:padding="16dp"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/tvHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/text_dim"
+            android:textSize="16sp"
+            android:maxLines="1"
+            android:ellipsize="start" />
+
+        <TextView
+            android:id="@+id/tvDisplay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/text_white"
+            android:textSize="36sp"
+            android:text="0"
+            android:maxLines="2"
+            android:ellipsize="start"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
+    <!-- Keypad -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Row 0: Shift, Deg/Rad, (, ), Backspace -->
+        <LinearLayout style="@style/CalcRow">
+            <Button android:id="@+id/btnShift" style="@style/CalcKeyFunction" android:text="Shift" android:textColor="#D4E157" />
+            <Button android:id="@+id/btnDegRad" style="@style/CalcKeyOperator" android:text="Deg/Rad" android:textSize="13sp" />
+            <Button android:id="@+id/btnOpenParen" style="@style/CalcKeyFunction" android:text="(" />
+            <Button android:id="@+id/btnCloseParen" style="@style/CalcKeyFunction" android:text=")" />
+            <Button android:id="@+id/btnBackspace" style="@style/CalcKeyClear" android:text="⌫" />
+        </LinearLayout>
+
+        <!-- Row 1: sin, cos, tan, nPr, nCr -->
+        <LinearLayout style="@style/CalcRow">
+            <Button android:id="@+id/btnSin" style="@style/CalcKeyFunction" android:text="sin" />
+            <Button android:id="@+id/btnCos" style="@style/CalcKeyFunction" android:text="cos" />
+            <Button android:id="@+id/btnTan" style="@style/CalcKeyFunction" android:text="tan" />
+            <Button android:id="@+id/btnNPr" style="@style/CalcKeyFunction" android:text="nPr" android:textSize="13sp" />
+            <Button android:id="@+id/btnNCr" style="@style/CalcKeyFunction" android:text="nCr" android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Row 2: sinh, cosh, tanh, x!, sqrt -->
+        <LinearLayout style="@style/CalcRow">
+            <Button android:id="@+id/btnSinh" style="@style/CalcKeyFunction" android:text="sinh" android:textSize="13sp" />
+            <Button android:id="@+id/btnCosh" style="@style/CalcKeyFunction" android:text="cosh" android:textSize="13sp" />
+            <Button android:id="@+id/btnTanh" style="@style/CalcKeyFunction" android:text="tanh" android:textSize="13sp" />
+            <Button android:id="@+id/btnFactorial" style="@style/CalcKeyFunction" android:text="x!" />
+            <Button android:id="@+id/btnSqrt" style="@style/CalcKeyFunction" android:text="√" />
+        </LinearLayout>
+
+        <!-- Row 3: AC, pi, e, Ans, divide -->
+        <LinearLayout style="@style/CalcRow">
+            <Button android:id="@+id/btnAC" style="@style/CalcKeyClear" android:text="AC" />
+            <Button android:id="@+id/btnPi" style="@style/CalcKeyNumber" android:text="π" />
+            <Button android:id="@+id/btnE" style="@style/CalcKeyNumber" android:text="e" />
+            <Button android:id="@+id/btnAns" style="@style/CalcKeyNumber" android:text="Ans" android:textSize="14sp" />
+            <Button android:id="@+id/btnDivide" style="@style/CalcKeyOperator" android:text="÷" />
+        </LinearLayout>
+
+        <!-- Row 4: 7, 8, 9, ×, − -->
+        <LinearLayout style="@style/CalcRow">
+            <Button android:id="@+id/btn7" style="@style/CalcKeyNumber" android:text="7" />
+            <Button android:id="@+id/btn8" style="@style/CalcKeyNumber" android:text="8" />
+            <Button android:id="@+id/btn9" style="@style/CalcKeyNumber" android:text="9" />
+            <Button android:id="@+id/btnMultiply" style="@style/CalcKeyOperator" android:text="×" />
+            <Button android:id="@+id/btnMinus" style="@style/CalcKeyOperator" android:text="−" />
+        </LinearLayout>
+
+        <!-- Row 5: 4, 5, 6, +, . -->
+        <LinearLayout style="@style/CalcRow">
+            <Button android:id="@+id/btn4" style="@style/CalcKeyNumber" android:text="4" />
+            <Button android:id="@+id/btn5" style="@style/CalcKeyNumber" android:text="5" />
+            <Button android:id="@+id/btn6" style="@style/CalcKeyNumber" android:text="6" />
+            <Button android:id="@+id/btnPlus" style="@style/CalcKeyOperator" android:text="+" />
+            <Button android:id="@+id/btnDot" style="@style/CalcKeyNumber" android:text="." />
+        </LinearLayout>
+
+        <!-- Row 6: 1, 2, 3, 0, = -->
+        <LinearLayout style="@style/CalcRow">
+            <Button android:id="@+id/btn1" style="@style/CalcKeyNumber" android:text="1" />
+            <Button android:id="@+id/btn2" style="@style/CalcKeyNumber" android:text="2" />
+            <Button android:id="@+id/btn3" style="@style/CalcKeyNumber" android:text="3" />
+            <Button android:id="@+id/btn0" style="@style/CalcKeyNumber" android:text="0" />
+            <Button android:id="@+id/btnEquals" style="@style/CalcKeyEquals" android:text="=" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
